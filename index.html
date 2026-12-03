@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-AO">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,33 +7,34 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <form action="" method="get">
+  <form onsubmit="return false;">
+    <p role="status">Demonstração estática: os dados não são enviados nem guardados.</p>
     <p><strong>Cadastrar Hobbies</strong></p>
 
-    <p>Nome:
-      <input type="text" name="nome">
+    <p><label for="nome">Nome:</label>
+      <input id="nome" type="text">
     </p>
-    <p>Idade:
-      <input type="number" name="idade" min="0" max="120">
+    <p><label for="idade">Idade:</label>
+      <input id="idade" type="number" min="0" max="120">
     </p>
     <p>Hobbie:</p>
-    <label><input type="checkbox" name="hobbie" value="leitura"> Leitura</label><br>
-    <label><input type="checkbox" name="hobbie" value="futebol"> Futebol</label><br>
-    <label><input type="checkbox" name="hobbie" value="esporte"> Esporte</label><br>
-    <label><input type="checkbox" name="hobbie" value="cinema"> Cinema</label><br>
-    <label><input type="checkbox" name="hobbie" value="dancar"> Dançar</label><br>
-    <label><input type="checkbox" name="hobbie" value="musica"> Música</label>
+    <label><input type="checkbox" value="leitura"> Leitura</label><br>
+    <label><input type="checkbox" value="futebol"> Futebol</label><br>
+    <label><input type="checkbox" value="esporte"> Esporte</label><br>
+    <label><input type="checkbox" value="cinema"> Cinema</label><br>
+    <label><input type="checkbox" value="dancar"> Dançar</label><br>
+    <label><input type="checkbox" value="musica"> Música</label>
 
     <p>Sexo:</p>
     <label><input type="radio" name="sexo" value="masculino"> Masculino</label><br>
     <label><input type="radio" name="sexo" value="feminino"> Feminino</label>
 
     <p>Residência:</p>
-    <select name="residencia">
+    <select>
       <option value="">Selecione</option>
       <option value="HUAMBO">HUAMBO</option>
-      <option value="HUAMBO">Namibe</option>
-      <option value="HUAMBO">Bié</option>
+      <option value="NAMIBE">Namibe</option>
+      <option value="BIE">Bié</option>
       <option value="CUANZA-SUL">CUANZA-SUL</option>
       <option value="LUANDA">LUANDA</option>
       <option value="HUILA">HUÍLA</option>
@@ -41,7 +42,7 @@
     </select>
 
     <p>Observação:</p>
-    <textarea cols="30" rows="5" name="observacao"></textarea>
+    <textarea cols="30" rows="5"></textarea>
 
     <p>
       <input type="submit" id="submeter" value="Submeter">
