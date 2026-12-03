@@ -11,11 +11,11 @@
     <p role="status">Demonstração estática: os dados não são enviados nem guardados.</p>
     <p><strong>Cadastrar Hobbies</strong></p>
 
-    <p>Nome:
-      <input type="text">
+    <p><label for="nome">Nome:</label>
+      <input id="nome" type="text">
     </p>
-    <p>Idade:
-      <input type="number" min="0" max="120">
+    <p><label for="idade">Idade:</label>
+      <input id="idade" type="number" min="0" max="120">
     </p>
     <p>Hobbie:</p>
     <label><input type="checkbox" value="leitura"> Leitura</label><br>
@@ -26,8 +26,8 @@
     <label><input type="checkbox" value="musica"> Música</label>
 
     <p>Sexo:</p>
-    <label><input type="radio" value="masculino"> Masculino</label><br>
-    <label><input type="radio" value="feminino"> Feminino</label>
+    <label><input type="radio" name="sexo" value="masculino"> Masculino</label><br>
+    <label><input type="radio" name="sexo" value="feminino"> Feminino</label>
 
     <p>Residência:</p>
     <select>
