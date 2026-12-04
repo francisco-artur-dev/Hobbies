@@ -5,6 +5,8 @@
   const error = document.querySelector("#hobbies-error");
   const group = document.querySelector("#hobbies-group");
   const editButton = document.querySelector("#edit-button");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scrollTo = (element, block) => element.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block });
 
   if (!form || !result || !details || !error || !group || !editButton) return;
 
@@ -24,7 +26,7 @@
     const selectedHobbies = [...form.querySelectorAll('input[name="hobbies"]:checked')].map((input) => input.value);
     if (selectedHobbies.length === 0) {
       error.textContent = "Selecciona pelo menos um hobby para continuar.";
-      group.scrollIntoView({ behavior: "smooth", block: "center" });
+      scrollTo(group, "center");
       return;
     }
     if (!form.reportValidity()) return;
@@ -37,7 +39,7 @@
     addDetail("Residência", form.elements.residencia.value);
     addDetail("Observação", form.elements.observacao.value.trim());
     result.hidden = false;
-    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    scrollTo(result, "nearest");
   });
 
   form.addEventListener("reset", () => {
