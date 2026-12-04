@@ -3,51 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hobbies</title>
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Demonstração interactiva de cadastro de hobbies.">
+  <title>Cadastro de Hobbies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-  <form onsubmit="return false;">
-    <p role="status">Demonstração estática: os dados não são enviados nem guardados.</p>
-    <p><strong>Cadastrar Hobbies</strong></p>
+  <main class="page-shell">
+    <header class="intro">
+      <span class="eyebrow">FORMULÁRIO INTERACTIVO</span>
+      <h1>Descobre o que te <span>faz feliz.</span></h1>
+      <p>Partilha um pouco sobre ti e sobre as actividades de que mais gostas.</p>
+    </header>
 
-    <p><label for="nome">Nome:</label>
-      <input id="nome" type="text">
-    </p>
-    <p><label for="idade">Idade:</label>
-      <input id="idade" type="number" min="0" max="120">
-    </p>
-    <p>Hobbie:</p>
-    <label><input type="checkbox" value="leitura"> Leitura</label><br>
-    <label><input type="checkbox" value="futebol"> Futebol</label><br>
-    <label><input type="checkbox" value="esporte"> Esporte</label><br>
-    <label><input type="checkbox" value="cinema"> Cinema</label><br>
-    <label><input type="checkbox" value="dancar"> Dançar</label><br>
-    <label><input type="checkbox" value="musica"> Música</label>
+    <section class="form-card" aria-labelledby="form-title">
+      <div class="card-heading">
+        <div>
+          <span class="step-label">01 <span> / PERFIL PESSOAL</span></span>
+          <h2 id="form-title">Cadastrar hobbies</h2>
+        </div>
+        <span class="card-icon" aria-hidden="true">✦</span>
+      </div>
 
-    <p>Sexo:</p>
-    <label><input type="radio" name="sexo" value="masculino"> Masculino</label><br>
-    <label><input type="radio" name="sexo" value="feminino"> Feminino</label>
+      <p class="privacy-note"><span aria-hidden="true">●</span> Demonstração: os dados são processados apenas neste navegador e não são enviados nem guardados.</p>
 
-    <p>Residência:</p>
-    <select>
-      <option value="">Selecione</option>
-      <option value="HUAMBO">HUAMBO</option>
-      <option value="NAMIBE">Namibe</option>
-      <option value="BIE">Bié</option>
-      <option value="CUANZA-SUL">CUANZA-SUL</option>
-      <option value="LUANDA">LUANDA</option>
-      <option value="HUILA">HUÍLA</option>
-      <option value="BENGUELA">BENGUELA</option>
-    </select>
+      <form id="hobbies-form">
+        <div class="field-grid">
+          <div class="field">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como te chamas?" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="idade">Idade</label>
+            <input id="idade" name="idade" type="number" min="1" max="120" placeholder="A tua idade" required>
+          </div>
+        </div>
 
-    <p>Observação:</p>
-    <textarea cols="30" rows="5"></textarea>
+        <fieldset class="choice-group" id="hobbies-group">
+          <legend>O que gostas de fazer? <span>Escolhe pelo menos um</span></legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="hobbies" value="Leitura"><span class="choice-mark">▤</span><span>Leitura</span></label>
+            <label class="choice"><input type="checkbox" name="hobbies" value="Futebol"><span class="choice-mark">◉</span><span>Futebol</span></label>
+            <label class="choice"><input type="checkbox" name="hobbies" value="Desporto"><span class="choice-mark">↗</span><span>Desporto</span></label>
+            <label class="choice"><input type="checkbox" name="hobbies" value="Cinema"><span class="choice-mark">▣</span><span>Cinema</span></label>
+            <label class="choice"><input type="checkbox" name="hobbies" value="Dança"><span class="choice-mark">♫</span><span>Dança</span></label>
+            <label class="choice"><input type="checkbox" name="hobbies" value="Música"><span class="choice-mark">♪</span><span>Música</span></label>
+          </div>
+          <small class="field-error" id="hobbies-error" aria-live="polite"></small>
+        </fieldset>
 
-    <p>
-      <input type="submit" id="submeter" value="Submeter">
-      <input type="reset" id="apagar" value="Limpar">
-    </p>
-  </form>
+        <fieldset class="choice-group">
+          <legend>Sexo</legend>
+          <div class="inline-options">
+            <label class="radio-option"><input type="radio" name="sexo" value="Masculino" required><span>Masculino</span></label>
+            <label class="radio-option"><input type="radio" name="sexo" value="Feminino"><span>Feminino</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="residencia">Província de residência</label>
+          <select id="residencia" name="residencia" required>
+            <option value="">Selecciona a tua província</option>
+            <option value="Huambo">Huambo</option>
+            <option value="Namibe">Namibe</option>
+            <option value="Bié">Bié</option>
+            <option value="Cuanza-Sul">Cuanza-Sul</option>
+            <option value="Luanda">Luanda</option>
+            <option value="Huíla">Huíla</option>
+            <option value="Benguela">Benguela</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="observacao">Mais alguma coisa que queiras partilhar? <span class="optional">Opcional</span></label>
+          <textarea id="observacao" name="observacao" rows="4" maxlength="500" placeholder="Escreve aqui..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Submeter respostas <span aria-hidden="true">→</span></button>
+          <button class="button button-secondary" type="reset">Limpar formulário</button>
+        </div>
+      </form>
+
+      <section id="result" class="result-panel" aria-live="polite" hidden>
+        <div class="result-heading"><span>✓</span><div><h3>Obrigado pela partilha!</h3><p>Este é o resumo dos dados preenchidos nesta demonstração.</p></div></div>
+        <dl id="result-details" class="result-details"></dl>
+        <button class="button button-secondary" id="edit-button" type="button">Editar respostas</button>
+      </section>
+    </section>
+    <footer>Uma demonstração simples, feita para experimentar.</footer>
+  </main>
 </body>
 </html>
