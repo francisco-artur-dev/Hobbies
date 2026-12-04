@@ -1,0 +1,21 @@
+name: Frontend quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check js/app.js
+      - name: Check required frontend files
+        run: test -f index.html && test -f css/style.css && test -f js/app.js
+      - name: Check local asset references
+        run: grep -q 'css/style.css' index.html && grep -q 'js/app.js' index.html
